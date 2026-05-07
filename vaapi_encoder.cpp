@@ -523,10 +523,10 @@ StatusCode VAAPIEncoder::RegisterCodecs(HostListRef *p_pList)
         uint8_t fieldOrder = fieldProgressive;
         info.SetProperty(pIOPropFieldOrder, propTypeUInt8, &fieldOrder, 1);
 
-        // ??
         std::vector<std::string> containerVec;
         containerVec.push_back("mp4");
         containerVec.push_back("mov");
+        containerVec.push_back("mkv");
         std::string valStrings;
         for (size_t i = 0; i < containerVec.size(); ++i) {
             valStrings.append(containerVec[i]);
@@ -695,7 +695,7 @@ StatusCode VAAPIEncoder::DoOpen(HostBufferRef *p_pBuff)
                 p_pBuff->SetProperty(pIOPropMagicCookie, propTypeUInt8, m_codec->extradata, m_codec->extradata_size);
             }
         } else {
-            // MOV
+            // MOV / MKV: pass Annex B extradata as-is
             p_pBuff->SetProperty(pIOPropMagicCookie, propTypeUInt8, m_codec->extradata, m_codec->extradata_size);
         }
     }
